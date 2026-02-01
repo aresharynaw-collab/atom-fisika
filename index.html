@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolusi Teori Atom</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Background Luar Angkasa */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+            z-index: -2;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, #ddd, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 20s linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Section 1 - Form */
+        .section-1, .section-2, .section-3 {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s ease;
+        }
+
+        .section-1.active, .section-2.active, .section-3.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            color: white;
+        }
+
+        .form-container h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #1B2735;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+            margin-top: 1rem;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.6);
+        }
+
+        /* Section 2 - Teori Atom */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .theories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .theory-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .theory-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #FFD700;
+            box-shadow: 0 25px 50px rgba(255, 193, 7, 0.3);
+        }
+
+        .theory-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+        }
+
+        .theory-card .year {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .theory-card .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border-radius: 20px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Section 3 - Detail Teori */
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 193, 7, 0.2);
+            border-color: #FFD700;
+        }
+
+        .detail-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-family: inherit;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #1B2735;
+            box-shadow: 0 10px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        .content-area {
+            max-width: 1000px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: white;
+        }
+
+        .content-area h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+            text-align: center;
+        }
+
+        .content-area p {
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .theories-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .detail-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .content-area {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Luar Angkasa -->
+    <div class="space-bg">
+        <div class="stars"></div>
+    </div>
+
+    <!-- Section 1: Form -->
+    <section id="section1" class="section-1 active">
+        <div class="form-container">
+            <h1>Evolusi Teori Atom</h1>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap:</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="kelas">Kelas:</label>
+                    <select id="kelas" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="X">X (10)</option>
+                        <option value="XI">XI (11)</option>
+                        <option value="XII">XII (12)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-start">Mulai Belajar!</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Section 2: Pilihan Teori -->
+    <section id="section2" class="section-2">
+        <div class="section-title">
+            <h2>Pilih Teori Atom</h2>
+            <p>Selamat belajar! Pilih salah satu teori untuk mempelajari detailnya</p>
+        </div>
+        <div class="theories-grid">
+            <div class="theory-card" data-theory="dalton">
+                <div class="icon">⚫</div>
+                <h3>Teori Atom John Dalton</h3>
+                <div class="year">1808</div>
+            </div>
+            <div class="theory-card" data-theory="thomson">
+                <div class="icon">🍰</div>
+                <h3>Teori Atom J.J Thomson</h3>
+                <div class="year">1904</div>
+            </div>
+            <div class="theory-card" data-theory="rutherford">
+                <div class="icon">☢</div>
+                <h3>Teori Atom Ernest Rutherford</h3>
+                <div class="year">1911</div>
+            </div>
+            <div class="theory-card" data-theory="bohr">
+                <div class="icon">🌀</div>
+                <h3>Teori Atom Niels Bohr</h3>
+                <div class="year">1913</div>
+            </div>
+            <div class="theory-card" data-theory="schrodinger">
+                <div class="icon">☁</div>
+                <h3>Teori Atom Erwin Schrödinger</h3>
+                <div class="year">1926</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Detail Teori -->
+    <section id="section3" class="section-3">
+        <button class="back-btn" onclick="showSection(2)">← Kembali ke Teori</button>
+        <div class="detail-tabs" id="detailTabs"></div>
+        <div class="content-area" id="contentArea">
+            <p>Silakan pilih teori atom terlebih dahulu...</p>
+        </div>
+    </section>
+
+    <script>
+        // Data materi teori atom (SAMA PERSIS dengan yang diminta)
+        const theoriesData = {
+            dalton: {
+                title: "TEORI ATOM DALTON (1803)",
+                latarBelakang: "Pada awal abad ke-19, perkembangan kimia masih didominasi oleh hukum-hukum empiris seperti hukum kekekalan massa oleh Lavoisier dan hukum perbandingan tetap oleh Proust. John Dalton, seorang ilmuwan Inggris, mencoba menjelaskan hukum-hukum tersebut secara teoritis. Melalui pengamatan terhadap reaksi kimia dan perbandingan massa unsur dalam senyawa, Dalton menyimpulkan bahwa materi tersusun atas partikel sangat kecil yang tidak dapat dilihat secara langsung, yang kemudian ia sebut sebagai atom.",
+                konsep: "Menurut teori Dalton, atom merupakan partikel terkecil penyusun materi yang bersifat bola pejal, tidak dapat dibagi, diciptakan, atau dimusnahkan. Atom dari unsur yang sama memiliki massa dan sifat yang identik, sedangkan atom dari unsur berbeda memiliki massa dan sifat yang berbeda. Dalton juga menyatakan bahwa senyawa terbentuk dari penggabungan atom-atom unsur yang berbeda dalam perbandingan bilangan bulat dan sederhana, serta reaksi kimia hanyalah proses pengaturan ulang atom tanpa mengubah jenis atom itu sendiri.",
+                kelebihan: "Teori atom Dalton berhasil memberikan dasar konseptual bagi kimia modern karena mampu menjelaskan berbagai hukum dasar kimia secara konsisten. Konsep atom sebagai unit dasar materi memperjelas pemahaman tentang reaksi kimia dan komposisi senyawa. Teori ini juga menjadi pijakan awal bagi pengembangan model atom selanjutnya, sehingga memiliki peran historis yang sangat penting dalam perkembangan ilmu kimia.",
+                kekurangan: "Meskipun revolusioner pada masanya, teori Dalton tidak mampu menjelaskan adanya isotop, yaitu atom-atom dari unsur yang sama tetapi memiliki massa berbeda. Teori ini juga gagal menjelaskan keberadaan ion serta fakta bahwa atom dapat dibagi menjadi partikel yang lebih kecil seperti elektron, proton, dan neutron. Penemuan partikel subatomik kemudian membuktikan bahwa atom bukanlah partikel yang sepenuhnya tak terbagi."
+            },
+            thomson: {
+                title: "TEORI ATOM THOMSON (1904)",
+                latarBelakang: "Pada akhir abad ke-19, eksperimen tabung sinar katoda yang dilakukan oleh J.J. Thomson menghasilkan penemuan penting berupa elektron, partikel bermuatan negatif yang jauh lebih kecil dari atom. Penemuan ini membuktikan bahwa atom memiliki struktur internal dan bukan partikel pejal seperti yang diasumsikan Dalton. Berdasarkan temuan tersebut, Thomson mengembangkan model atom pertama yang melibatkan partikel subatomik.",
+                konsep: "Model atom Thomson menggambarkan atom sebagai bola bermuatan positif dengan elektron-elektron bermuatan negatif tersebar merata di dalamnya. Model ini sering dianalogikan sebagai 'roti kismis' atau plum pudding, di mana muatan positif berfungsi sebagai adonan roti dan elektron sebagai kismis yang tertanam di dalamnya. Keseimbangan antara muatan positif dan negatif menjadikan atom bersifat netral secara listrik.",
+                kelebihan: "Model atom Thomson berhasil menjelaskan keberadaan elektron dan menjadikan konsep partikel subatomik sebagai bagian dari struktur atom. Model ini juga dapat menerangkan sifat listrik materi, khususnya konduktivitas listrik pada gas dan logam. Dengan demikian, teori Thomson menjadi langkah maju yang signifikan dibandingkan model atom Dalton.",
+                kekurangan: "Model plum pudding tidak mampu menjelaskan hasil percobaan hamburan partikel alfa yang dilakukan oleh Rutherford. Thomson tidak memasukkan konsep inti atom, sehingga model ini tidak dapat menjelaskan mengapa sebagian besar massa atom terpusat pada bagian tertentu. Akibatnya, model ini akhirnya ditinggalkan setelah muncul bukti eksperimental baru."
+            },
+            rutherford: {
+                title: "TEORI ATOM RUTHERFORD (1911)",
+                latarBelakang: "Ernest Rutherford bersama murid-muridnya melakukan percobaan hamburan partikel alfa menggunakan lempeng emas tipis pada tahun 1909. Hasil percobaan menunjukkan bahwa sebagian besar partikel alfa menembus lempeng tanpa dibelokkan, namun sebagian kecil mengalami pembelokan besar. Temuan ini bertentangan dengan model atom Thomson dan mengindikasikan adanya struktur atom yang lebih kompleks.",
+                konsep: "Rutherford mengusulkan bahwa atom memiliki inti kecil, padat, dan bermuatan positif yang terletak di pusat atom. Hampir seluruh massa atom terkonsentrasi di inti tersebut, sementara elektron bermuatan negatif bergerak mengelilinginya pada jarak yang relatif jauh. Dengan demikian, sebagian besar volume atom merupakan ruang kosong.",
+                kelebihan: "Model atom Rutherford berhasil menjelaskan hasil percobaan foil emas dan memperkenalkan konsep inti atom yang menjadi tonggak penting dalam fisika dan kimia atom. Model ini juga membuka jalan bagi pemahaman lebih lanjut tentang struktur atom dan interaksi antara inti dan elektron.",
+                kekurangan: "Menurut hukum fisika klasik, elektron yang bergerak mengelilingi inti seharusnya memancarkan energi dan akhirnya jatuh ke inti, menyebabkan atom menjadi tidak stabil. Namun, kenyataannya atom bersifat stabil. Model Rutherford juga tidak dapat menjelaskan spektrum garis atom, khususnya spektrum atom hidrogen."
+            },
+            bohr: {
+                title: "TEORI ATOM BOHR (1913)",
+                latarBelakang: "Niels Bohr mengembangkan model atomnya untuk mengatasi kelemahan model Rutherford, terutama dalam menjelaskan kestabilan atom dan spektrum garis atom hidrogen. Bohr menggabungkan konsep inti atom Rutherford dengan teori kuantum yang saat itu mulai berkembang, khususnya gagasan kuantisasi energi.",
+                konsep: "Bohr menyatakan bahwa elektron bergerak mengelilingi inti pada lintasan tertentu yang disebut orbit stasioner. Pada orbit ini, elektron tidak memancarkan energi. Energi hanya dipancarkan atau diserap ketika elektron berpindah dari satu orbit ke orbit lainnya. Setiap orbit memiliki tingkat energi tertentu yang bersifat diskrit, sehingga menjelaskan munculnya spektrum garis atom.",
+                kelebihan: "Model atom Bohr mampu menjelaskan spektrum garis atom hidrogen dengan sangat akurat dan memberikan bukti kuat bahwa energi dalam atom bersifat terkuantisasi. Model ini juga menjelaskan kestabilan atom, yang sebelumnya tidak dapat dijelaskan oleh model Rutherford.",
+                kekurangan: "Model Bohr hanya berlaku untuk atom hidrogen atau atom dengan satu elektron. Ketika diterapkan pada atom multi-elektron, model ini gagal memberikan hasil yang sesuai dengan data eksperimen. Selain itu, konsep lintasan elektron yang pasti bertentangan dengan prinsip ketidakpastian dalam mekanika kuantum modern."
+            },
+            schrodinger: {
+                title: "TEORI ATOM MEKANIKA KUANTUM SCHRÖDINGER (1926)",
+                latarBelakang: "Kegagalan model Bohr dalam menjelaskan atom kompleks mendorong perkembangan teori mekanika kuantum. Erwin Schrödinger mengembangkan persamaan gelombang yang menggambarkan perilaku elektron sebagai gelombang dan partikel sekaligus. Pendekatan ini menandai pergeseran besar dari model atom klasik menuju model atom modern.",
+                konsep: "Dalam model Schrödinger, elektron tidak lagi dianggap bergerak pada lintasan tertentu, melainkan berada dalam orbital, yaitu daerah ruang di sekitar inti dengan probabilitas tertentu untuk menemukan elektron. Posisi elektron dinyatakan dalam bentuk fungsi gelombang, sehingga yang dapat diketahui hanyalah kemungkinan keberadaan elektron, bukan posisi pastinya.",
+                kelebihan: "Model mekanika kuantum mampu menjelaskan struktur atom secara sangat akurat, termasuk atom multi-elektron dan sifat kimia unsur. Konsep orbital juga menjelaskan bentuk dan energi elektron yang berperan penting dalam ikatan kimia dan reaktivitas unsur.",
+                kekurangan: "Model ini bersifat matematis dan abstrak sehingga sulit dipahami secara intuitif, terutama bagi pelajar pemula. Selain itu, model Schrödinger tidak memberikan gambaran posisi elektron secara pasti, melainkan hanya probabilitas, yang sering dianggap kurang konkret dibandingkan model sebelumnya."
+            }
+        };
+
+        let currentTheory = '';
+        let currentTab = 'latarBelakang';
+
+        // FIX 1: Form submit handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('studentForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nama = document.getElementById('nama').value;
+                const kelas = document.getElementById('kelas').value;
+                
+                if (nama && kelas) {
+                    showSection(2);
+                } else {
+                    alert('Silakan isi nama dan pilih kelas terlebih dahulu!');
+                }
+            });
+
+            // Event listener untuk theory cards
+            document.querySelectorAll('.theory-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    currentTheory = this.dataset.theory;
+                    showSection(3);
+                    showTheoryDetail();
+                });
+            });
+        });
+
+        // Fungsi navigasi section
+        function showSection(sectionNum) {
+            document.querySelectorAll('section').forEach((sec, index) => {
+                sec.classList.toggle('active', index + 1 === sectionNum);
+            });
+        }
+
+        // FIX 2: Fungsi tampilkan detail teori
+        function showTheoryDetail() {
+            const data = theoriesData[currentTheory];
+            const tabs = document.getElementById('detailTabs');
+            const content = document.getElementById('contentArea');
+
+            // Update tabs
+            tabs.innerHTML = `
+                <button class="tab-btn active" data-tab="latarBelakang">Latar Belakang</button>
+                <button class="tab-btn" data-tab="konsep">Konsep Teori</button>
+                <button class="tab-btn" data-tab="kelebihan">Kelebihan</button>
+                <button class="tab-btn" data-tab="kekurangan">Kekurangan</button>
+            `;
+
+            // Tampilkan konten latar belakang dulu
+            updateContent(data, 'latarBelakang');
+
+            // Event listener untuk tabs
+            tabs.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentTab = this.dataset.tab;
+                    
+                    // Update active tab
+                    tabs.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update content
+                    updateContent(data, currentTab);
+                });
+            });
+        }
+
+        // FIX 3: Fungsi update konten tab
+        function updateContent(data, tab) {
+            const content = document.getElementById('contentArea');
+            content.innerHTML = `
+                <h2>${data.title}</h2>
+                <p>${data[tab]}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
